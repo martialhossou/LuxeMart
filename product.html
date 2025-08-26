@@ -4,225 +4,128 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>LuxeMart — Détail produit (Démo)</title>
-  <meta name="description" content="Fiche produit LuxeMart : galerie, tailles, couleurs, avis, produits recommandés, panier & checkout WhatsApp."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#F3F4F6;--panel:#FFFFFF;--ink:#111418;--ink-2:#5E6773;--gold:#C6A451;--line:#E6E8EE;--shadow:0 16px 40px rgba(0,0,0,.06);--radius:16px;--maxw:1200px}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(1000px 600px at -10% -10%,rgba(198,164,81,.08),transparent 60%),var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans",sans-serif;line-height:1.7}
-    img{max-width:100%;height:auto;display:block} a{color:inherit;text-decoration:none}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+    img{max-width:100%;display:block} a{text-decoration:none;color:inherit}
     .container{max-width:var(--maxw);margin:auto;padding:0 24px}
     header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
     .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:12px}.logo-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#DCCB92,#B9973E)}
-    .logo{font-family:"Playfair Display",serif;font-weight:700}
-    .icon-btn{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff}
-    .badge{position:absolute;top:-6px;right:-6px;background:#111;color:#fff;font-size:11px;border-radius:999px;padding:2px 6px;font-weight:900}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:.75rem 1.1rem;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800}
+    .brand{display:flex;align-items:center;gap:10px}.logo{font-family:"Playfair Display",serif;font-weight:700}
+    .icon-btn{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff}
+    .badge{position:absolute;top:-6px;right:-6px;background:#111;color:#fff;font-size:11px;border-radius:50%;padding:2px 6px}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:.7rem 1.1rem;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
     .btn.primary{background:linear-gradient(90deg,#F0E6C6,#E5C871);border:0;color:#3E3210}
     .crumbs{font-size:13px;color:#6B7280;padding:10px 0}
-    .page{padding:24px 0 70px}
     .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
     .panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}
-    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-    .thumbs img{border-radius:10px;border:1px solid var(--line);cursor:pointer}
-    .title{font-family:"Playfair Display",serif;font-size:30px;margin:0}
-    .muted{color:#6B7280}
-    .swatches{display:flex;gap:8px;flex-wrap:wrap}
-    .sw{width:18px;height:18px;border-radius:999px;border:1px solid #d1d5db;cursor:pointer}
+    .thumbs{display:flex;gap:10px;margin-top:12px}
+    .thumbs img{width:70px;height:70px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+    .title{font-family:"Playfair Display",serif;font-size:28px;margin:0}
+    .sw{width:20px;height:20px;border-radius:50%;border:1px solid #ccc;cursor:pointer}
     .sw.sel{outline:2px solid #111}
-    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
     .qty{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
-    .stars{color:#C6A451}
-    .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .7rem;font-weight:800;font-size:12px}
-    .rec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
-    footer{padding:40px 0;border-top:1px solid var(--line);background:#fff}
-    .foot{max-width:var(--maxw);margin:auto;text-align:center;padding:0 24px;color:#4B5563}
-    @media (max-width:980px){.grid{grid-template-columns:1fr}.rec-grid{grid-template-columns:repeat(2,1fr)}}
-    @media (max-width:520px){.rec-grid{grid-template-columns:1fr}}
+    .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+    .card img{aspect-ratio:4/3;object-fit:cover}
+    footer{padding:40px 0;background:#fff;border-top:1px solid var(--line);text-align:center}
+    .foot{max-width:var(--maxw);margin:auto;font-size:14px;color:#4B5563}
+    /* Panier drawer corrigé */
+    .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:.25s;z-index:59}
+    .backdrop.show{opacity:1;visibility:visible}
+    .cart{position:fixed;top:0;right:0;height:100%;width:min(90vw,400px);background:#fff;border-left:1px solid var(--line);transform:translateX(100%);transition:.3s;z-index:60;display:flex;flex-direction:column}
+    .cart.open{transform:translateX(0)}
+    .cart-head{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+    .cart-items{flex:1;overflow:auto;padding:12px}
+    .cart-item{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+    .cart-foot{border-top:1px solid var(--line);padding:16px}
+    /* Popup luxueux */
+    .popup{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:.3s;z-index:70}
+    .popup.show{opacity:1;visibility:visible}
+    .popup-content{background:#fff;border-radius:20px;max-width:400px;width:90%;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center}
+    .popup-content h3{margin:0 0 12px;font-family:"Playfair Display",serif}
+    .popup-content button{margin-top:16px}
+    @media(max-width:768px){.grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
 <header>
   <div class="container nav">
-    <a class="brand" href="index.html"><div class="logo-mark"></div><div class="logo">LuxeMart</div></a>
-    <div style="display:flex;gap:10px;align-items:center">
-      <a class="btn" href="index.html#shop">Boutique</a>
-      <button class="icon-btn" id="cartBtn" aria-label="Panier">🛍️ <span class="badge" id="cartCount">0</span></button>
-    </div>
+    <a class="brand" href="index.html"><div class="logo">LuxeMart</div></a>
+    <button class="icon-btn" id="cartBtn">🛍️ <span class="badge" id="cartCount">0</span></button>
   </div>
 </header>
 
-<div class="container page">
-  <nav class="crumbs"><a href="index.html">Accueil</a> · <a href="index.html#shop">Boutique</a> · <span id="crumbName">Produit</span></nav>
-
+<div class="container">
+  <nav class="crumbs"><a href="index.html">Accueil</a> · <a href="index.html#shop">Boutique</a> · <span id="pName">Produit</span></nav>
   <div class="grid">
-    <!-- Galerie -->
     <div class="panel">
-      <img id="mainImg" src="" alt="Image produit" style="border-radius:14px;border:1px solid var(--line)">
+      <img id="mainImg" src="" alt=""/>
       <div class="thumbs" id="thumbs"></div>
     </div>
-
-    <!-- Infos produit -->
     <div class="panel">
-      <div class="pill" id="pCat">Catégorie</div>
-      <h1 class="title" id="pName">Produit</h1>
-      <div class="stars" id="pStars">★★★★★</div>
-      <p class="muted" id="pDesc">Description.</p>
-      <div class="row"><strong style="font-size:22px" id="pPrice">$0</strong></div>
-
-      <div class="row" style="margin-top:12px">
-        <div>
-          <div style="font-weight:800;margin-bottom:6px">Couleur</div>
-          <div class="swatches" id="pColors"></div>
-        </div>
-        <div>
-          <div style="font-weight:800;margin-bottom:6px">Taille</div>
-          <select id="pSize" class="btn"></select>
-        </div>
-      </div>
-
+      <h1 class="title" id="pName2"></h1>
+      <p id="pDesc"></p>
+      <strong id="pPrice" style="font-size:22px"></strong>
+      <div class="row" id="pColors"></div>
+      <select id="pSize" class="btn"></select>
       <div class="row" style="margin-top:12px">
         <div class="qty"><button id="qMinus">−</button><span id="qty">1</span><button id="qPlus">+</button></div>
         <button class="btn primary" id="addBtn">Ajouter au panier</button>
-        <a class="btn" id="waBuy" target="_blank" rel="noopener">Acheter directement</a>
       </div>
     </div>
   </div>
-
-  <!-- Avis -->
-  <section style="margin-top:24px">
-    <div class="panel">
-      <h2 class="title" style="font-size:24px">Avis clients</h2>
-      <div class="row" style="justify-content:space-between">
-        <div><span class="stars">★★★★★</span> <strong>4.6/5</strong> (démo)</div>
-        <div class="muted">Vérifiés manuellement (démo)</div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px">
-        <div style="border:1px solid var(--line);border-radius:12px;padding:12px"><strong>Clara</strong><div class="stars">★★★★★</div><p>Très belle finition, fidèle aux photos.</p></div>
-        <div style="border:1px solid var(--line);border-radius:12px;padding:12px"><strong>Malik</strong><div class="stars">★★★★☆</div><p>Confortable et élégant, livraison rapide.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Recommandés -->
-  <section style="margin-top:24px">
-    <div class="panel">
-      <h2 class="title" style="font-size:24px">Vous pourriez aussi aimer</h2>
-      <div class="rec-grid" id="recGrid"></div>
-    </div>
+  <section>
+    <h2>Vous pourriez aussi aimer</h2>
+    <div class="rec-grid" id="recGrid"></div>
   </section>
 </div>
 
 <footer>
-  <div class="foot">
-    © <span id="year"></span> LuxeMart — Tous droits réservés. · Démo par <strong>Martial HOSSOU</strong>, CEO
-    de <a href="https://facebook.com/creativeentreprise" target="_blank" rel="noopener"><strong>CREATIVE ENTREPRISE</strong></a>.
-  </div>
+  <div class="foot">© <span id="year"></span> LuxeMart · Démo par <strong>Martial HOSSOU</strong>, CEO de <a href="https://facebook.com/creativeentreprise" target="_blank">CREATIVE ENTREPRISE</a></div>
 </footer>
 
-<!-- Panier drawer réutilisé -->
+<!-- Panier -->
 <div class="backdrop" id="backdrop"></div>
-<aside class="cart" id="cart" aria-hidden="true">
-  <div class="cart-head"><strong>Votre panier</strong><button class="btn" id="cartClose">✕</button></div>
+<aside class="cart" id="cart">
+  <div class="cart-head"><strong>Votre panier</strong><button id="cartClose">✕</button></div>
   <div class="cart-items" id="cartItems"></div>
-  <div class="cart-foot">
-    <div style="display:flex;align-items:center;justify-content:space-between"><div class="muted">Total</div><div class="price-lg" id="cartTotal">$0</div></div>
-    <div style="display:flex;gap:10px;margin-top:12px">
-      <button class="btn" id="emptyCart">Vider</button>
-      <a class="btn primary" id="checkout" target="_blank" rel="noopener">Passer à la caisse</a>
-    </div>
-  </div>
+  <div class="cart-foot"><div>Total: <span id="cartTotal">$0</span></div></div>
 </aside>
 
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h3>Créé par Martial HOSSOU</h3>
+    <p>Ce site a été conçu par Martial HOSSOU, CEO de CREATIVE ENTREPRISE.</p>
+    <a class="btn primary" href="https://facebook.com/creativeentreprise" target="_blank">En savoir plus</a>
+    <button class="btn" id="closePopup">Fermer</button>
+  </div>
+</div>
+
 <script>
-  // Données partagées (mêmes IDs que l’index)
-  const PRODUCTS = [
-    {id:'wm-001',name:'Montre Aurore 42',price:199,cat:'accessoires',img:'https://picsum.photos/seed/lx-watch1/900/700', gallery:['lx-watch1','lx-watch1b','lx-watch1c'], colors:['#111','#b45309','#e5e7eb'], sizes:['38','40','42'], stars:4.8, desc:'Boîtier acier, verre saphir, bracelet cuir pleine fleur.'},
-    {id:'bd-101',name:'Sac Élégance Cuir',price:249,cat:'mode',img:'https://picsum.photos/seed/lx-bag1/900/700', gallery:['lx-bag1','lx-bag1b'], colors:['#3f3f46','#b45309'], sizes:['Taille unique'], stars:4.6, desc:'Cuir grainé italien, bandoulière ajustable, poche zippée.'},
-    {id:'sn-301',name:'Sneakers Blanc Neige',price:139,cat:'mode',img:'https://picsum.photos/seed/lx-sneaker1/900/700', gallery:['lx-sneaker1','lx-sneaker1b'], colors:['#e5e7eb','#111'], sizes:['39','40','41','42','43'], stars:4.5, desc:'Semelle capsule, mousse mémoire, empeigne respirante.'},
-    {id:'hp-501',name:'Casque Opus Pro',price:179,cat:'tech',img:'https://picsum.photos/seed/lx-headphone1/900/700', gallery:['lx-headphone1','lx-headphone1b'], colors:['#111','#6b7280'], sizes:['—'], stars:4.7, desc:'Réduction de bruit active, 40mm drivers, 30h.'},
-    {id:'wd-201',name:'Montre Solstice 38',price:219,cat:'accessoires',img:'https://picsum.photos/seed/lx-watch2/900/700', gallery:['lx-watch2','lx-watch2b'], colors:['#111','#eab308'], sizes:['36','38'], stars:4.4, desc:'Profil fin, cadran soleillé, étanche 5 ATM.'},
-    {id:'bd-102',name:'Sac Bandoulière Sablé',price:189,cat:'mode',img:'https://picsum.photos/seed/lx-bag2/900/700', gallery:['lx-bag2','lx-bag2b'], colors:['#b45309','#e5e7eb'], sizes:['Taille unique'], stars:4.2, desc:'Format compact, doublure microfibre, fermeture aimantée.'},
-    {id:'sn-302',name:'Sneakers Crème',price:129,cat:'mode',img:'https://picsum.photos/seed/lx-sneaker2/900/700', gallery:['lx-sneaker2','lx-sneaker2b'], colors:['#f5f5f4','#111'], sizes:['39','40','41','42'], stars:4.3, desc:'Look minimal, stabilité renforcée, grip urbain.'},
-    {id:'hp-502',name:'Écouteurs Élite ANC',price:149,cat:'tech',img:'https://picsum.photos/seed/lx-earbuds1/900/700', gallery:['lx-earbuds1','lx-earbuds1b'], colors:['#111','#0ea5e9'], sizes:['—'], stars:4.6, desc:'ANC hybride, 28h, codec AAC.'},
-  ];
-  // Utilitaires
-  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-  function starStr(s){const f=Math.floor(s),half=(s-f)>=.5;return '★'.repeat(f)+(half?'½':'')+'☆'.repeat(5-f-(half?1:0));}
-  const params = new URLSearchParams(location.search); const ID = params.get('id');
-  const P = PRODUCTS.find(x=>x.id===ID) || PRODUCTS[0];
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const popup=document.getElementById('popup'),closePopup=document.getElementById('closePopup');
+  setTimeout(()=>popup.classList.add('show'),10000); closePopup.onclick=()=>popup.classList.remove('show');
 
-  // Remplissage fiche
-  document.title = `LuxeMart — ${P.name}`;
-  $('#crumbName').textContent = P.name;
-  $('#pCat').textContent = P.cat.charAt(0).toUpperCase()+P.cat.slice(1);
-  $('#pName').textContent = P.name;
-  $('#pDesc').textContent = P.desc;
-  $('#pPrice').textContent = '$'+P.price;
-  $('#pStars').textContent = starStr(P.stars);
-  $('#mainImg').src = `https://picsum.photos/seed/${encodeURIComponent(P.gallery[0]||P.img)}/1200/900`;
-  const thumbs = P.gallery.map(seed=>`<img src="https://picsum.photos/seed/${encodeURIComponent(seed)}/300/220" alt="miniature">`).join('');
-  $('#thumbs').innerHTML = thumbs;
-  $$('#thumbs img').forEach((im,i)=>im.addEventListener('click',()=>{$('#mainImg').src = `https://picsum.photos/seed/${encodeURIComponent(P.gallery[i])}/1200/900`;}));
-
-  // Couleurs & tailles
-  const cWrap = $('#pColors'); P.colors.forEach((c,i)=>{const el=document.createElement('span'); el.className='sw'+(i===0?' sel':''); el.style.background=c; el.dataset.val=c; el.onclick=()=>{$$('#pColors .sw').forEach(x=>x.classList.remove('sel')); el.classList.add('sel');}; cWrap.appendChild(el);});
-  const sSel = $('#pSize'); sSel.innerHTML = P.sizes.map(s=>`<option>${s}</option>`).join('');
-  // Quantité
-  let Q = 1; const qtyEl=$('#qty'); $('#qMinus').onclick=()=>{Q=Math.max(1,Q-1); qtyEl.textContent=Q}; $('#qPlus').onclick=()=>{Q++; qtyEl.textContent=Q};
-
-  // Acheter direct (WhatsApp)
-  function updateWA(){ const color = $('#pColors .sw.sel')?.dataset.val || ''; const size = sSel.value || ''; const msg = `Bonjour, je souhaite acheter : ${P.name} (${P.id}) — ${size}${color?' • ':''}${color} x${Q} — $${P.price*Q}`; $('#waBuy').href = `https://wa.me/22952964028?text=${encodeURIComponent(msg)}`; }
-  updateWA(); sSel.addEventListener('change',updateWA); $('#pColors').addEventListener('click',updateWA); $('#qMinus').addEventListener('click',updateWA); $('#qPlus').addEventListener('click',updateWA);
-
-  // Recommandés (même catégorie, autres ids)
-  const rec = PRODUCTS.filter(x=>x.cat===P.cat && x.id!==P.id).slice(0,4);
-  $('#recGrid').innerHTML = rec.map(r=>`
-    <a class="card" href="product.html?id=${encodeURIComponent(r.id)}">
-      <img src="${r.img}" alt="${r.name}" style="width:100%;aspect-ratio:4/3;object-fit:cover">
-      <div style="padding:12px"><strong>${r.name}</strong><div class="muted">$${r.price}</div></div>
-    </a>`).join('');
-
-  // Panier (persistant, compatible index)
-  const backdrop=$('#backdrop'), cart=$('#cart'), cartBtn=$('#cartBtn'), cartClose=$('#cartClose'), cartItemsEl=$('#cartItems'), cartTotalEl=$('#cartTotal'), cartCount=$('#cartCount'), emptyBtn=$('#emptyCart'), checkoutBtn=$('#checkout');
-  const openCart=()=>{cart.classList.add('open');backdrop.classList.add('show');}; const closeCart=()=>{cart.classList.remove('open');backdrop.classList.remove('show');};
-  cartBtn.addEventListener('click',openCart); cartClose.addEventListener('click',closeCart); backdrop.addEventListener('click',closeCart);
-  let CART = JSON.parse(localStorage.getItem('LUXE_CART')||'{}');
-  const saveCart=()=>localStorage.setItem('LUXE_CART', JSON.stringify(CART));
-  function addToCart(id, qty=1, size=null, color=null){ const key = id + (size?`|${size}`:'') + (color?`|${color}`:''); CART[key]=(CART[key]||0)+qty; saveCart(); updateCartUI(); openCart(); }
-  function removeFromCartKey(key){ delete CART[key]; saveCart(); updateCartUI(); }
-  function setQty(key, q){ if(q<=0) removeFromCartKey(key); else { CART[key]=q; saveCart(); updateCartUI(); } }
-  function cartItemsDetailed(){ return Object.entries(CART).map(([key,qty])=>{ const [id,size,color]=key.split('|'); const p=PRODUCTS.find(x=>x.id===id); return {key,qty,p,size,color}; }); }
-  function subTotal(){ return cartItemsDetailed().reduce((s,{qty,p})=>s+p.price*qty,0); }
-  function updateCartUI(){
-    const items=cartItemsDetailed();
-    cartItemsEl.innerHTML = items.length ? items.map(({key,qty,p,size,color})=>`
-      <div class="cart-item">
-        <img src="${p.img}" alt="${p.name}" style="width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)">
-        <div><strong>${p.name}</strong><div class="muted">ID ${p.id}${size?` • ${size}`:''}${color?` • <span style='display:inline-block;width:10px;height:10px;background:${color};border:1px solid #ddd;border-radius:50%;vertical-align:middle'></span>`:''}</div>
-          <div class="qty"><button onclick="setQty('${key}',${qty-1})">−</button><span>${qty}</span><button onclick="setQty('${key}',${qty+1})">+</button></div>
-        </div>
-        <div style="text-align:right"><div class="price">$${p.price*qty}</div><button class="btn" style="margin-top:6px" onclick="removeFromCartKey('${key}')">Retirer</button></div>
-      </div>`).join('') : `<p class="muted" style="padding:10px">Votre panier est vide.</p>`;
-    cartTotalEl.textContent = '$'+subTotal();
-    const count = items.reduce((s,i)=>s+i.qty,0); cartCount.textContent=count;
-    const lines = items.map(({qty,p})=>`• ${p.name} x${qty} — $${p.price*qty}`).join('%0A');
-    checkoutBtn.href = `https://wa.me/22952964028?text=${encodeURIComponent('Bonjour, je souhaite commander :%0A'+lines+'%0A%0ATotal: $'+subTotal())}`;
-  }
-  emptyBtn.addEventListener('click',()=>{CART={}; saveCart(); updateCartUI();});
-
-  // Ajouter depuis la fiche
-  document.getElementById('addBtn').addEventListener('click', ()=>{
-    const color = $('#pColors .sw.sel')?.dataset.val || null;
-    const size = $('#pSize').value || null;
-    addToCart(P.id, Q, size, color);
-  });
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-  updateCartUI();
+  // Données produit démo
+  const PRODUCTS=[{id:'wm-001',name:'Montre Aurore 42',price:199,img:'https://picsum.photos/seed/watch/800/600',gallery:['watch','watch2','watch3'],desc:'Boîtier acier, verre saphir.'},{id:'sn-301',name:'Sneakers Blanc Neige',price:139,img:'https://picsum.photos/seed/sneaker/800/600',gallery:['sneaker','sneaker2'],desc:'Semelle capsule, empeigne respirante.'}];
+  const id=new URLSearchParams(location.search).get('id')||'wm-001';
+  const P=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
+  document.getElementById('pName').textContent=P.name;document.getElementById('pName2').textContent=P.name;
+  document.getElementById('pDesc').textContent=P.desc;document.getElementById('pPrice').textContent='$'+P.price;
+  document.getElementById('mainImg').src=P.img;
+  document.getElementById('thumbs').innerHTML=P.gallery.map(s=>`<img src="https://picsum.photos/seed/${s}/200/150">`).join('');
+  document.getElementById('recGrid').innerHTML=PRODUCTS.filter(x=>x.id!==P.id).map(r=>`<a class="card" href="product.html?id=${r.id}"><img src="${r.img}"><div style="padding:10px">${r.name} — $${r.price}</div></a>`).join('');
+  // Panier
+  const cart=document.getElementById('cart'),backdrop=document.getElementById('backdrop');
+  document.getElementById('cartBtn').onclick=()=>{cart.classList.add('open');backdrop.classList.add('show');};
+  document.getElementById('cartClose').onclick=()=>{cart.classList.remove('open');backdrop.classList.remove('show');};
+  backdrop.onclick=()=>{cart.classList.remove('open');popup.classList.remove('show');backdrop.classList.remove('show');};
 </script>
 </body>
 </html>
